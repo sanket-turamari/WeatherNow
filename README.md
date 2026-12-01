@@ -80,4 +80,4 @@ Never commit API keys, passwords or other credentials.
 
 Sanket Turamari
 
-GitHub: https://github.com/YOUR_USERNAME
+GitHub: https://github.com/sanket-turamari
