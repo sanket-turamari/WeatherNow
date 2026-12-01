@@ -1,0 +1,695 @@
+
+/* =====================================
+   1. GLOBAL STYLES
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+
+/* =====================================
+   2. MAIN WEATHER CONTAINER
+===================================== */
+
+.weather-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 20px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.weather-container > * {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* =====================================
+   3. APP TITLE
+===================================== */
+
+.app-title {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   4. THEME TOGGLE
+===================================== */
+
+.theme-toggle {
+    display: block;
+    margin: 0 0 25px auto;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+}
+
+
+/* =====================================
+   5. SEARCH BAR
+===================================== */
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-box button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.search-box button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =====================================
+   6. CURRENT WEATHER
+===================================== */
+
+.weather-card {
+    padding: 35px;
+    border-radius: 24px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.temperature {
+    font-size: 72px;
+    font-weight: 700;
+    margin: 20px 0;
+}
+
+.weather-description {
+    font-size: 20px;
+    text-transform: capitalize;
+}
+
+
+/* =====================================
+   7. WEATHER DETAILS
+===================================== */
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.detail-card {
+    padding: 22px;
+    border-radius: 16px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.detail-card:hover {
+    transform: translateY(-5px);
+}
+
+.detail-card h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.detail-card p {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   8. ERROR MESSAGE
+===================================== */
+
+.error {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+
+/* =====================================
+   9. HOURLY FORECAST
+===================================== */
+
+.forecast-section {
+    margin-top: 40px;
+}
+
+.forecast-section > h2 {
+    margin-bottom: 20px;
+}
+
+.forecast-container {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 10px 5px 20px;
+}
+
+.forecast-card {
+    min-width: 180px;
+    padding: 20px;
+    border-radius: 18px;
+    text-align: center;
+    line-height: 1.8;
+    transition: transform 0.3s ease;
+}
+
+.forecast-card:hover {
+    transform: translateY(-5px);
+}
+
+.forecast-card h2 {
+    margin: 10px 0;
+}
+
+.forecast-card p {
+    font-size: 14px;
+}
+
+
+/* =====================================
+   10. FIVE-DAY FORECAST
+===================================== */
+
+.daily-forecast-section {
+    margin-top: 40px;
+}
+
+.daily-forecast-section > h2 {
+    margin-bottom: 20px;
+}
+
+.daily-forecast-container {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.daily-forecast-card {
+    padding: 20px 12px;
+    border-radius: 18px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.daily-forecast-card:hover {
+    transform: translateY(-5px);
+}
+
+.daily-forecast-card img {
+    width: 75px;
+    height: 75px;
+}
+
+.forecast-date {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.daily-condition {
+    font-size: 13px;
+    text-transform: capitalize;
+    min-height: 36px;
+}
+
+.daily-temperatures {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.max-temp {
+    font-weight: bold;
+}
+
+.min-temp {
+    opacity: 0.65;
+}
+
+
+/* =====================================
+   11. LIGHT MODE
+===================================== */
+
+.light-mode {
+    background: #eef5ff;
+    color: #1e293b;
+}
+
+.light-mode .app-title {
+    color: #1e40af;
+}
+
+.light-mode .theme-toggle {
+    background: #1e40af;
+    color: white;
+}
+
+.light-mode .theme-toggle:hover {
+    background: #2563eb;
+}
+
+.light-mode .weather-card {
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #e0efff
+    );
+    color: #1e293b;
+    border: 1px solid #dbeafe;
+    box-shadow: 0 8px 30px rgba(30, 64, 175, 0.08);
+}
+
+.light-mode .temperature {
+    color: #2563eb;
+}
+
+.light-mode .weather-description {
+    color: #64748b;
+}
+
+.light-mode .detail-card,
+.light-mode .forecast-card,
+.light-mode .daily-forecast-card {
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #dbeafe;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.light-mode .detail-card h3 {
+    color: #64748b;
+}
+
+.light-mode .detail-card p {
+    color: #2563eb;
+}
+
+.light-mode .forecast-card h2,
+.light-mode .daily-forecast-card .max-temp {
+    color: #2563eb;
+}
+
+.light-mode .forecast-card p {
+    color: #64748b;
+}
+
+.light-mode .search-box input {
+    background: #ffffff;
+    color: #1e293b;
+    border-color: #cbd5e1;
+}
+
+.light-mode .search-box input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.light-mode .search-box button {
+    background: #2563eb;
+}
+
+.light-mode .search-box button:hover {
+    background: #1d4ed8;
+}
+
+.light-mode .error {
+    color: #dc2626;
+}
+
+
+/* =====================================
+   12. DARK MODE
+===================================== */
+
+.dark-mode {
+    background: #0b1220;
+    color: #ffffff;
+}
+
+.dark-mode .app-title {
+    color: #93c5fd;
+}
+
+.dark-mode .theme-toggle {
+    background: #334155;
+    color: #ffffff;
+}
+
+.dark-mode .theme-toggle:hover {
+    background: #475569;
+}
+
+.dark-mode .weather-card {
+    background: linear-gradient(
+        135deg,
+        #1e293b,
+        #172554
+    );
+    color: #ffffff;
+    border: 1px solid #334155;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.dark-mode .temperature {
+    color: #93c5fd;
+}
+
+.dark-mode .weather-description {
+    color: #cbd5e1;
+}
+
+.dark-mode .detail-card,
+.dark-mode .forecast-card,
+.dark-mode .daily-forecast-card {
+    background: #1e293b;
+    color: #ffffff;
+    border: 1px solid #334155;
+}
+
+.dark-mode .detail-card h3,
+.dark-mode .forecast-card p,
+.dark-mode .daily-condition {
+    color: #cbd5e1;
+}
+
+.dark-mode .detail-card p,
+.dark-mode .forecast-card h2,
+.dark-mode .daily-forecast-card .max-temp {
+    color: #93c5fd;
+}
+
+.dark-mode .search-box input {
+    background: #1e293b;
+    color: #ffffff;
+    border-color: #475569;
+}
+
+.dark-mode .search-box input::placeholder {
+    color: #94a3b8;
+}
+
+.dark-mode .search-box input:focus {
+    border-color: #60a5fa;
+}
+
+.dark-mode .search-box button {
+    background: #2563eb;
+}
+
+.dark-mode .search-box button:hover {
+    background: #1d4ed8;
+}
+
+.dark-mode .error {
+    color: #fca5a5;
+}
+
+
+/* =====================================
+   13. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+
+    .weather-details {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .daily-forecast-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .weather-container {
+        padding: 25px 15px;
+    }
+
+    .app-title {
+        font-size: 30px;
+    }
+
+    .temperature {
+        font-size: 48px;
+    }
+
+    .weather-card {
+        padding: 25px 15px;
+    }
+
+    .weather-details {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .detail-card {
+        padding: 15px 10px;
+    }
+
+    .search-box input {
+        padding: 12px;
+    }
+
+    .search-box button {
+        padding: 12px 18px;
+    }
+
+    .daily-forecast-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .forecast-card {
+        min-width: 160px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .weather-details {
+        grid-template-columns: 1fr;
+    }
+
+    .daily-forecast-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Header layout */
+.weather-container .weather-header {
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Center heading */
+.weather-header .app-title {
+    margin: 0;
+    text-align: center;
+}
+
+/* Pin theme button to right corner */
+.weather-header .theme-toggle {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+}
+
+/* Button hover */
+.weather-header .theme-toggle:hover {
+    transform: translateY(-50%) scale(1.05);
+}
+
+/* Mobile adjustment */
+@media (max-width: 500px) {
+    .weather-container .weather-header {
+        padding-top: 55px;
+    }
+
+    .weather-header .theme-toggle {
+        top: 0;
+        right: 0;
+        transform: none;
+    }
+
+    .weather-header .theme-toggle:hover {
+        transform: scale(1.05);
+    }
+}
+
+/* =====================================
+   WELCOME DASHBOARD
+===================================== */
+
+.welcome-section {
+    max-width: 1000px;
+    margin: 60px auto 20px;
+    padding: 40px 25px;
+    text-align: center;
+    border-radius: 24px;
+}
+
+.welcome-icon {
+    font-size: 75px;
+    margin-bottom: 20px;
+}
+
+.welcome-section h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.welcome-description {
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+.welcome-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.welcome-feature {
+    padding: 25px 15px;
+    border-radius: 18px;
+    transition: transform 0.3s ease;
+}
+
+.welcome-feature:hover {
+    transform: translateY(-5px);
+}
+
+.welcome-feature span {
+    font-size: 35px;
+}
+
+.welcome-feature h3 {
+    margin: 15px 0 10px;
+    font-size: 17px;
+}
+
+.welcome-feature p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.welcome-hint {
+    margin-top: 35px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.loading-message {
+    text-align: center;
+    margin: 25px;
+}
+
+/* Light theme */
+.light-mode .welcome-section {
+    background: linear-gradient(135deg, #ffffff, #e0efff);
+    border: 1px solid #dbeafe;
+}
+
+.light-mode #hello
+{
+    color: #1e40af;
+}
+.light-mode .welcome-description,
+.light-mode .welcome-feature p {
+    color: #64748b;
+}
+
+.light-mode .welcome-feature {
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+}
+
+/* Dark theme */
+.dark-mode .welcome-section {
+    background: linear-gradient(135deg, #1e293b, #172554);
+    border: 1px solid #334155;
+}
+
+.dark-mode .welcome-description,
+.dark-mode .welcome-feature p {
+    color: #cbd5e1;
+}
+
+.dark-mode .welcome-feature {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid #334155;
+}
+
+@media (max-width: 650px) {
+    .welcome-features {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section {
+        margin-top: 30px;
+        padding: 25px 15px;
+    }
+
+    .welcome-section h2 {
+        font-size: 24px;
+    }
+}
+
